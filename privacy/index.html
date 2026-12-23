@@ -20,7 +20,7 @@ th{font-weight:600}footer{color:var(--muted);font-size:14px;border-top:1px solid
 <ul>
 <li>Kudu uses your information only to plan and adjust your training.</li>
 <li>We never sell your data, never use it for advertising or marketing, and never use it to track you across other apps or websites.</li>
-<li>Kudu only reads Apple Health. It never writes to it.</li>
+<li>Kudu only reads Apple Health and Whoop, and only if you turn them on. It never writes to either.</li>
 <li>Your information is sent to Anthropic's AI coach only if you say yes, and you can turn that off at any time.</li>
 <li>You can export or delete everything from inside the app.</li>
 </ul>
@@ -28,6 +28,7 @@ th{font-weight:600}footer{color:var(--muted);font-size:14px;border-top:1px solid
 <p><strong>Your account (Sign in with Apple).</strong> When you sign in, Apple shares your email address with us, or a private relay address if you choose "Hide My Email". Apple may also share your first name the first time you sign in. We create an account ID for you. We use these only to keep your plan in your account and to recognize you when you sign in on a new phone.</p>
 <p><strong>What you tell Kudu.</strong> During setup and while you use the app, you may enter your age, sex, height, weight and body fat; your goals, race dates and results; your schedule, time limits, fixed commitments and injuries; your usual training week; how you feel at check-ins; your effort ratings; food and protein you log; and your messages to the coach. The coach may also save short notes about your preferences, like "prefers morning runs". You can see and remove those notes in Progress, under What the coach knows.</p>
 <p><strong>Apple Health (only if you allow it).</strong> If you turn on Apple Health, iOS asks your permission to let Kudu read sleep, heart rate variability (HRV), resting heart rate and workouts. Kudu reads the last 30 days when you open the app, to judge how recovered you are and to mark a session done when Apple Health shows a matching workout from today. The raw Apple Health samples stay on your phone. Kudu keeps only a summary, such as last night's sleep and your recent HRV and resting heart rate, as part of your plan. Kudu never writes anything to Apple Health and does not read it in the background.</p>
+<p><strong>Whoop (only if you connect it).</strong> If you turn on Whoop in Settings, Whoop's own sign-in page opens and asks you to let Kudu read your recovery, sleep and workouts. Kudu reads the last 30 days of sleep, heart rate variability (HRV) and resting heart rate, and the last 2 days of workouts, when you open the app, at most every 15 minutes. It uses them the same way as Apple Health: to judge how recovered you are, and to mark a session done when Whoop shows a matching workout from today. Your Whoop readings pass through our server on their way to your phone, but our server doesn't keep them. A summary stays on your phone and is left out of your Kudu backup. To read Whoop for you, our server keeps the access keys Whoop gives it, encrypted, and never sends them to your phone. Kudu never writes anything to Whoop and does not read it in the background.</p>
 <p><strong>Notifications.</strong> If you allow notifications, Kudu schedules your evening check-in on your phone. If server notifications are turned on in a future update, Kudu stores your phone's push token in your account so it can send your morning plan and weekly review.</p>
 <p><strong>Technical information.</strong> Like most online services, our servers keep short-lived logs of requests, such as the time and your IP address, to keep the service secure and fix problems. Kudu has no analytics, crash-reporting or advertising tools, and does not collect your location, contacts, photos or browsing history.</p>
 <h2>How we use it</h2>
@@ -39,10 +40,10 @@ th{font-weight:600}footer{color:var(--muted);font-size:14px;border-top:1px solid
 <li>send the reminders you asked for;</li>
 <li>keep the service secure, for example by limiting how many coach requests an account can make each hour.</li>
 </ul>
-<p>We do not use your information for advertising, marketing or profiling, and we never sell it or rent it to anyone. Health information from Apple Health is used only to provide Kudu's training features to you.</p>
+<p>We do not use your information for advertising, marketing or profiling, and we never sell it or rent it to anyone. Health information from Apple Health and Whoop is used only to provide Kudu's training features to you, and is never used to train AI models.</p>
 <h2>The AI coach (Claude by Anthropic)</h2>
 <p>Kudu's coach is powered by Claude, an AI model made by Anthropic, PBC. Before anything is sent, the app asks "Use the AI coach?" and you choose Allow or Not now. If you choose Not now, Kudu still builds and adapts your plan with its built-in rules on your phone.</p>
-<p>If you allow it, each time the coach replies or drafts your week, Kudu sends Anthropic: your profile (age, sex, weight, body fat), goals and results, schedule, time limits and injuries, your typical training week, this week's plan, recent check-ins and food logged today, notes the coach has remembered, readiness from Apple Health (sleep, HRV, resting heart rate), and your messages to the coach. Kudu doesn't send your name or email, unless you type them into a message yourself.</p>
+<p>If you allow it, each time the coach replies or drafts your week, Kudu sends Anthropic: your profile (age, sex, weight, body fat), goals and results, schedule, time limits and injuries, your typical training week, this week's plan, recent check-ins and food logged today, notes the coach has remembered, readiness and finished workouts from Apple Health, and from Whoop if you connected it (sleep, HRV, resting heart rate), and your messages to the coach. Kudu doesn't send your name or email, unless you type them into a message yourself.</p>
 <p>This goes through our server, which adds the coach's instructions and passes it to Anthropic. Under Anthropic's commercial terms, Anthropic may not train its models on this data, and it deletes API inputs and outputs within 30 days, unless a message is flagged for breaking its usage policy or the law requires it to keep them longer. You can turn the coach off at any time in Progress, Settings (the gear), Health and coach, "AI coach (Claude by Anthropic)".</p>
 <h2>Who we share it with</h2>
 <p>We share your information only with the service providers that run Kudu for us, and only so they can do that job. They are not allowed to use it for anything else, and they must protect it at least as well as this policy does.</p>
@@ -66,6 +67,11 @@ th{font-weight:600}footer{color:var(--muted);font-size:14px;border-top:1px solid
 <td>The coach data listed in the section above</td>
 </tr>
 <tr>
+<td>Whoop</td>
+<td>Sends Kudu your Whoop data, only if you connected it</td>
+<td>Kudu's request to read your data, and a request to stop when you disconnect</td>
+</tr>
+<tr>
 <td>Apple</td>
 <td>Sign in with Apple and notifications</td>
 <td>What Apple already handles under its own privacy policy</td>
@@ -79,21 +85,22 @@ th{font-weight:600}footer{color:var(--muted);font-size:14px;border-top:1px solid
 </table>
 <p>We may also share information if the law requires it, to protect someone's safety, or as part of a sale or transfer of Kudu, in which case this policy would still apply to your information.</p>
 <h2>Where it is stored and how it's protected</h2>
-<p>Your plan is saved on your phone. When you're signed in, a copy is backed up to your Kudu account at Supabase. Your sign-in details are kept in the iPhone keychain. Data travels between the app, our server and Anthropic over encrypted connections, and our database only lets each account read its own records.</p>
+<p>Your plan is saved on your phone. When you're signed in, a copy is backed up to your Kudu account at Supabase. Your sign-in details are kept in the iPhone keychain. Data travels between the app, our server, Whoop and Anthropic over encrypted connections, and our database only lets each account read its own records.</p>
 <p>Kudu does not save your information to iCloud. If you back up your whole iPhone to iCloud, iOS may include Kudu's on-phone copy in that backup, which you control in your iPhone settings.</p>
 <p>No system is perfectly secure, but we take reasonable steps to protect your information, and we'll tell you if a breach affects you as the law requires.</p>
 <h2>How long we keep it</h2>
-<p>We keep your information while you have a Kudu account. The backup keeps your last 200 coach messages. When you delete your account, we delete it from our database right away, and it drops out of our hosting provider's routine backups within 7 days. Server logs are kept for a short time only. Anthropic deletes coach data within 30 days, as described above.</p>
+<p>We keep your information while you have a Kudu account. The backup keeps your last 200 coach messages. When you delete your account, we delete it from our database right away, and it drops out of our hosting provider's routine backups within 7 days. Server logs are kept for a short time only. Anthropic deletes coach data within 30 days, as described above. When you disconnect Whoop or delete your account, we ask Whoop to end Kudu's access and delete Whoop's access keys from our server right away, and your Whoop readings are cleared from your phone.</p>
 <h2>Your choices and rights</h2>
 <ul>
 <li><strong>See and export your data:</strong> Progress, Settings (the gear), Your data, Export everything. This gives you a full copy of your Kudu data as a file you can save or share.</li>
 <li><strong>Correct it:</strong> Progress, Settings (the gear), Edit profile, goals or schedule.</li>
 <li><strong>Stop Apple Health access:</strong> turn off Apple Health in Progress, Settings (the gear), Health and coach, or in the iPhone's Health app: tap your profile picture, then Apps, then Kudu.</li>
+<li><strong>Stop Whoop access:</strong> turn off Whoop in Progress, Settings (the gear), Health and coach. This also ends Kudu's access at Whoop.</li>
 <li><strong>Stop sharing with Anthropic:</strong> turn off "AI coach (Claude by Anthropic)" in Progress, Settings (the gear), Health and coach.</li>
 <li><strong>Delete everything:</strong> Progress, Settings (the gear), Your data, Delete everything. This deletes your Kudu account and everything in it on our server, then clears the app on your phone. It can't be undone.</li>
 <li><strong>Sign out:</strong> this clears Kudu's data from that phone. Your account and backup stay until you delete them.</li>
 </ul>
-<p>Depending on where you live, such as the European Union, the United Kingdom or California, you may have more rights, like asking what we hold about you, objecting to how we use it, or complaining to your local data protection authority. Email <a href="mailto:rking1568@icloud.com">rking1568@icloud.com</a> and we'll answer within 30 days. If you are in the EU or UK, we use your health information only with your consent, which you give by turning on Apple Health and the AI coach, and which you can withdraw at any time with the switches above.</p>
+<p>Depending on where you live, such as the European Union, the United Kingdom or California, you may have more rights, like asking what we hold about you, objecting to how we use it, or complaining to your local data protection authority. Email <a href="mailto:rking1568@icloud.com">rking1568@icloud.com</a> and we'll answer within 30 days. If you are in the EU or UK, we use your health information only with your consent, which you give by turning on Apple Health, Whoop and the AI coach, and which you can withdraw at any time with the switches above.</p>
 <h2>Children</h2>
 <p>Kudu is not meant for anyone under 16. We don't knowingly collect information from children. If you think a child has given us information, email <a href="mailto:rking1568@icloud.com">rking1568@icloud.com</a> and we'll delete it.</p>
 <h2>Not medical advice</h2>
