@@ -30,7 +30,8 @@ th{font-weight:600}footer{color:var(--muted);font-size:14px;border-top:1px solid
 <p><strong>Apple Health (only if you allow it).</strong> If you turn on Apple Health, iOS asks your permission to let Kudu read sleep, heart rate variability (HRV), resting heart rate and workouts. Kudu reads the last 30 days when you open the app, to judge how recovered you are and to mark a session done when Apple Health shows a matching workout from today. The raw Apple Health samples stay on your phone. Kudu keeps only a summary, such as last night's sleep and your recent HRV and resting heart rate, as part of your plan. Kudu never writes anything to Apple Health and does not read it in the background.</p>
 <p><strong>Whoop (only if you connect it).</strong> If you turn on Whoop in Settings, Whoop's own sign-in page opens and asks you to let Kudu read your recovery, sleep and workouts. Kudu reads the last 30 days of sleep, heart rate variability (HRV) and resting heart rate, and the last 2 days of workouts, when you open the app, at most every 15 minutes. It uses them the same way as Apple Health: to judge how recovered you are, and to mark a session done when Whoop shows a matching workout from today. Your Whoop readings pass through our server on their way to your phone, but our server doesn't keep them. A summary stays on your phone and is left out of your Kudu backup. To read Whoop for you, our server keeps the access keys Whoop gives it, encrypted, and never sends them to your phone. Kudu never writes anything to Whoop and does not read it in the background.</p>
 <p><strong>Notifications.</strong> If you allow notifications, Kudu schedules your evening check-in on your phone. If server notifications are turned on in a future update, Kudu stores your phone's push token in your account so it can send your morning plan and weekly review.</p>
-<p><strong>Technical information.</strong> Like most online services, our servers keep short-lived logs of requests, such as the time and your IP address, to keep the service secure and fix problems. Kudu has no analytics, crash-reporting or advertising tools, and does not collect your location, contacts, photos or browsing history.</p>
+<p><strong>Crash reports.</strong> If Kudu crashes or hits an error, it sends a crash report to Sentry, a service that helps us find and fix bugs. A report contains the error and where in Kudu's code it happened, your iPhone model and iOS version, the Kudu version, roughly what the app was doing (such as coming to the foreground or changing screens), and a random ID that Sentry creates when Kudu is installed. That ID is not linked to your account, your name or your email. Before a report leaves your phone, Kudu removes anything that could identify you or describe your health or training. Crash reports never include your Apple Health or Whoop readings, your messages to the coach, your name, email, sign-in details, what you typed, or pictures or recordings of your screen.</p>
+<p><strong>Technical information.</strong> Like most online services, our servers keep short-lived logs of requests, such as the time and your IP address, to keep the service secure and fix problems. Kudu has no analytics or advertising tools, and does not collect your location, contacts, photos or browsing history.</p>
 <h2>How we use it</h2>
 <p>We use your information to:</p>
 <ul>
@@ -38,7 +39,8 @@ th{font-weight:600}footer{color:var(--muted);font-size:14px;border-top:1px solid
 <li>run the coach and answer your messages;</li>
 <li>back up your plan so it follows you to a new phone;</li>
 <li>send the reminders you asked for;</li>
-<li>keep the service secure, for example by limiting how many coach requests an account can make each hour.</li>
+<li>keep the service secure, for example by limiting how many coach requests an account can make each hour;</li>
+<li>find and fix crashes and bugs, using crash reports.</li>
 </ul>
 <p>We do not use your information for advertising, marketing or profiling, and we never sell it or rent it to anyone. Health information from Apple Health and Whoop is used only to provide Kudu's training features to you, and is never used to train AI models.</p>
 <h2>The AI coach (Claude by Anthropic)</h2>
@@ -72,6 +74,11 @@ th{font-weight:600}footer{color:var(--muted);font-size:14px;border-top:1px solid
 <td>Kudu's request to read your data, and a request to stop when you disconnect</td>
 </tr>
 <tr>
+<td>Sentry (Functional Software, Inc.)</td>
+<td>Receives crash reports so we can fix bugs, on servers in the United States</td>
+<td>The crash report details listed above, and never health data, coach messages or your name or email</td>
+</tr>
+<tr>
 <td>Apple</td>
 <td>Sign in with Apple and notifications</td>
 <td>What Apple already handles under its own privacy policy</td>
@@ -89,7 +96,7 @@ th{font-weight:600}footer{color:var(--muted);font-size:14px;border-top:1px solid
 <p>Kudu does not save your information to iCloud. If you back up your whole iPhone to iCloud, iOS may include Kudu's on-phone copy in that backup, which you control in your iPhone settings.</p>
 <p>No system is perfectly secure, but we take reasonable steps to protect your information, and we'll tell you if a breach affects you as the law requires.</p>
 <h2>How long we keep it</h2>
-<p>We keep your information while you have a Kudu account. The backup keeps your last 200 coach messages. When you delete your account, we delete it from our database right away, and it drops out of our hosting provider's routine backups within 7 days. Server logs are kept for a short time only. Anthropic deletes coach data within 30 days, as described above. When you disconnect Whoop or delete your account, we ask Whoop to end Kudu's access and delete Whoop's access keys from our server right away, and your Whoop readings are cleared from your phone.</p>
+<p>We keep your information while you have a Kudu account. The backup keeps your last 200 coach messages. When you delete your account, we delete it from our database right away, and it drops out of our hosting provider's routine backups within 7 days. Server logs are kept for a short time only. Anthropic deletes coach data within 30 days, as described above. Sentry deletes crash reports after 30 days. When you disconnect Whoop or delete your account, we ask Whoop to end Kudu's access and delete Whoop's access keys from our server right away, and your Whoop readings are cleared from your phone.</p>
 <h2>Your choices and rights</h2>
 <ul>
 <li><strong>See and export your data:</strong> Progress, Settings (the gear), Your data, Export everything. This gives you a full copy of your Kudu data as a file you can save or share.</li>
